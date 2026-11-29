@@ -30,7 +30,9 @@ const staticRoutes = [
   "faq",
   "confidentialite",
   "confidentialite/bs-client",
+  "confidentialite/stock-pos",
   "conditions-utilisation/bs-client",
+  "conditions-utilisation/stock-pos",
   "commentaires/bs-client",
 ];
 
@@ -48,10 +50,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: "Signalez un problème ou proposez une amélioration de BS Client à l’équipe Bomoi.",
     alternates: { canonical: "https://bomoi.cd/commentaires/bs-client/" },
   };
+  if (route === "conditions-utilisation/stock-pos") return {
+    title: "Conditions d’utilisation de Bomoi Stock POS | Bomoi",
+    description: "Conditions d’accès et d’utilisation de Stock POS : compte agent, ventes, encaissements, synchronisation hors ligne, impression, données et assistance.",
+    alternates: { canonical: "https://bomoi.cd/conditions-utilisation/stock-pos/" },
+  };
   if (route === "conditions-utilisation/bs-client") return {
     title: "Conditions d’utilisation de BS Client | Bomoi",
     description: "Conditions d’accès au compte client, aux entreprises, aux opérations et à la messagerie dans BS Client.",
     alternates: { canonical: "https://bomoi.cd/conditions-utilisation/bs-client/" },
+  };
+  if (route === "confidentialite/stock-pos") return {
+    title: "Politique de confidentialité de Bomoi Stock POS | Bomoi",
+    description: "Données du compte agent, clients, ventes, caisse, stockage hors ligne, scan, impression et demandes relatives aux données dans Stock POS.",
+    alternates: { canonical: "https://bomoi.cd/confidentialite/stock-pos/" },
   };
   if (route === "confidentialite/bs-client") return {
     title: "Politique de confidentialité de BS Client | Bomoi",

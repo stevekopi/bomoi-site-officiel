@@ -12,7 +12,9 @@ const execute = promisify(execFile);
 test("static export includes legal pages, assets and IIS configuration without server routes", async () => {
   const site = await launchSite();
   for (const [route, title] of [
+    ["/confidentialite/stock-pos/", "Politique de confidentialité de Bomoi Stock POS"],
     ["/confidentialite/bs-client/", "Politique de confidentialité de BS Client"],
+    ["/conditions-utilisation/stock-pos/", "Conditions d’utilisation de Bomoi Stock POS"],
     ["/conditions-utilisation/bs-client/", "Conditions d’utilisation de BS Client"],
   ]) {
     const response = await site.fetch(new Request("https://bomoi.cd" + route));
@@ -69,5 +71,36 @@ test("IIS packaging retains the output directory and removes obsolete server fil
   } finally {
     await opened?.close();
     await rm(directory, { recursive: true, force: true });
+  }
+});
+
+
+test("Stock POS privacy page identifies the app and explains offline data, permissions and data requests", async () => {
+  const site = await launchSite();
+  const response = await site.fetch(new Request("https://bomoi.cd/confidentialite/stock-pos/"));
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  for (const value of ["com.bomoi.stock.pos", "2026-11-29", "Appareil photo, scan et imprimantes", "Stockage local, fonctionnement hors ligne", "Qui peut recevoir les données", "Conservation et demandes de suppression", "mailto:contact@bomoi.cd", "Bluetooth", "jetons", "HTTPS"])
+    assert.ok(html.includes(value), value);
+  assert.doesNotMatch(html, /Document provisoire|à compléter|Politique de confidentialité de BS Client\.<\/h1>/);
+  for (const route of ["/", "/telechargements/bomoi-pos/", "/confidentialite/"]) {
+    const page = await site.fetch(new Request("https://bomoi.cd" + route));
+    assert.match(await page.text(), /href="\/confidentialite\/stock-pos\/?"/);
+  }
+});
+
+
+test("Stock POS terms identify the app, explain sale and offline duties and link to privacy", async () => {
+  const site = await launchSite();
+  const response = await site.fetch(new Request("https://bomoi.cd/conditions-utilisation/stock-pos/"));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const value of ["com.bomoi.stock.pos", "2026-11-29", "Compte, droits et sécurité", "Ventes, encaissements", "Fonctionnement hors ligne", "Scan, impression", "Fin d’accès", "mailto:contact@bomoi.cd"])
+    assert.ok(html.includes(value), value);
+  assert.match(html, /href="\/confidentialite\/stock-pos\/"/);
+  assert.doesNotMatch(html, /Document provisoire|Conditions d’utilisation de BS Client\.<\/h1>/);
+  for (const route of ["/", "/telechargements/bomoi-pos/", "/confidentialite/stock-pos/"]) {
+    const page = await site.fetch(new Request("https://bomoi.cd" + route));
+    assert.match(await page.text(), /href="\/conditions-utilisation\/stock-pos\/?"/);
   }
 });

@@ -61,6 +61,8 @@ de maintenance. Une sauvegarde de la version précédente permet un retour arri�
 - Les anciens liens `/documentation/bomoi-erp/` affichent les guides Stock.
 - Les manuels PDF restent accessibles dans `/documentation/`.
 - `/confidentialite/bs-client/` et `/conditions-utilisation/bs-client/` sont accessibles.
+- `/conditions-utilisation/stock-pos/` affiche les conditions d’utilisation de Stock POS sans connexion (URL : `https://bomoi.cd/conditions-utilisation/stock-pos/`).
+- `/confidentialite/stock-pos/` affiche la politique de Stock POS sans connexion (URL Google Play : `https://bomoi.cd/confidentialite/stock-pos/`).
 - Une URL inconnue reçoit un HTTP 404.
 - Les ressources `/_next/static/` se chargent correctement.
 
