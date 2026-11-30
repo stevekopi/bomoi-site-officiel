@@ -12,8 +12,10 @@ const execute = promisify(execFile);
 test("static export includes legal pages, assets and IIS configuration without server routes", async () => {
   const site = await launchSite();
   for (const [route, title] of [
+    ["/confidentialite/exchange-pos/", "Politique de confidentialité de Bomoi Exchange POS"],
     ["/confidentialite/stock-pos/", "Politique de confidentialité de Bomoi Stock POS"],
     ["/confidentialite/bs-client/", "Politique de confidentialité de BS Client"],
+    ["/conditions-utilisation/exchange-pos/", "Conditions d’utilisation de Bomoi Exchange POS"],
     ["/conditions-utilisation/stock-pos/", "Conditions d’utilisation de Bomoi Stock POS"],
     ["/conditions-utilisation/bs-client/", "Conditions d’utilisation de BS Client"],
   ]) {
@@ -103,4 +105,39 @@ test("Stock POS terms identify the app, explain sale and offline duties and link
     const page = await site.fetch(new Request("https://bomoi.cd" + route));
     assert.match(await page.text(), /href="\/conditions-utilisation\/stock-pos\/?"/);
   }
+});
+
+
+test("Exchange POS privacy is publicly exported with its current package, documents, retention and links", async () => {
+  const site = await launchSite();
+  const response = await site.fetch(new Request("https://bomoi.cd/confidentialite/exchange-pos/"));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const value of ["cd.bomoi.exchange.pos", "2026-11-30", "Justificatifs", "Photos, fichiers et autorisations", "Stockage local, fonctionnement hors ligne", "Qui peut recevoir les données", "Conservation et demandes de suppression", "suppression-des-donnees", "mailto:contact@bomoi.cd", "Bluetooth", "HTTPS"])
+    assert.ok(html.includes(value), value);
+  assert.doesNotMatch(html, /Document provisoire|cd\.bomoi\.exchangepos|Politique de confidentialité de BS Client\.<\/h1>/);
+  for (const route of ["/", "/telechargements/bomoi-exchange-pos/", "/confidentialite/"]) {
+    const page = await site.fetch(new Request("https://bomoi.cd" + route));
+    assert.match(await page.text(), /href="\/confidentialite\/exchange-pos\/?"/);
+  }
+  const unknown = await site.fetch(new Request("https://bomoi.cd/confidentialite/exchange-pos/inconnue/"));
+  assert.equal(unknown.status, 404);
+});
+
+
+test("Exchange POS terms explain change, offline duties and receipts with reciprocal privacy links", async () => {
+  const site = await launchSite();
+  const response = await site.fetch(new Request("https://bomoi.cd/conditions-utilisation/exchange-pos/"));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const value of ["cd.bomoi.exchange.pos", "2026-11-30", "Compte, droits et sécurité", "Opérations de change et responsabilité", "Fonctionnement hors ligne et synchronisation", "Justificatifs, impression et reçus", "authentification serveur valide", "Le reçu client ne présente pas", "Fin d’accès", "mailto:contact@bomoi.cd"])
+    assert.ok(html.includes(value), value);
+  assert.match(html, /href="\/confidentialite\/exchange-pos\/"/);
+  assert.doesNotMatch(html, /Document provisoire|cd\.bomoi\.exchangepos|Conditions d’utilisation de BS Client\.<\/h1>/);
+  for (const route of ["/", "/telechargements/bomoi-exchange-pos/", "/confidentialite/exchange-pos/"]) {
+    const page = await site.fetch(new Request("https://bomoi.cd" + route));
+    assert.match(await page.text(), /href="\/conditions-utilisation\/exchange-pos\/?"/);
+  }
+  const unknown = await site.fetch(new Request("https://bomoi.cd/conditions-utilisation/exchange-pos/inconnue/"));
+  assert.equal(unknown.status, 404);
 });

@@ -63,6 +63,8 @@ de maintenance. Une sauvegarde de la version précédente permet un retour arri�
 - `/confidentialite/bs-client/` et `/conditions-utilisation/bs-client/` sont accessibles.
 - `/conditions-utilisation/stock-pos/` affiche les conditions d’utilisation de Stock POS sans connexion (URL : `https://bomoi.cd/conditions-utilisation/stock-pos/`).
 - `/confidentialite/stock-pos/` affiche la politique de Stock POS sans connexion (URL Google Play : `https://bomoi.cd/confidentialite/stock-pos/`).
+- `/confidentialite/exchange-pos/` affiche la politique de Bomoi Exchange POS sans connexion (URL Google Play : `https://bomoi.cd/confidentialite/exchange-pos/`, package `cd.bomoi.exchange.pos`).
+- `/conditions-utilisation/exchange-pos/` affiche les conditions de Bomoi Exchange POS sans connexion (URL : `https://bomoi.cd/conditions-utilisation/exchange-pos/`).
 - Une URL inconnue reçoit un HTTP 404.
 - Les ressources `/_next/static/` se chargent correctement.
 

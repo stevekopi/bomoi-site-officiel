@@ -51,6 +51,10 @@ export function MobileDownloadsPage({ application }: { application: DownloadAppl
         <p>Consultez les fonctionnalités et les procédures de {app.name}.</p>
         <p><a className="btn secondary" href={`/documentation/bomoi-${app.manual}`}>Consulter le guide</a></p>
         <a href={`/documentation/bomoi-${app.manual}-manuel-utilisateur.pdf`} download>Télécharger le manuel PDF</a>
+        {application === "bomoi-exchange-pos" && <>
+          <p><a className="text-link" href="/confidentialite/exchange-pos/">Politique de confidentialité de Bomoi Exchange POS</a></p>
+          <p><a className="text-link" href="/conditions-utilisation/exchange-pos/">Conditions d’utilisation de Bomoi Exchange POS</a></p>
+        </>}
         {application === "bomoi-pos" && <>
           <p><a className="text-link" href="/confidentialite/stock-pos/">Politique de confidentialité de Bomoi Stock POS</a></p>
           <p><a className="text-link" href="/conditions-utilisation/stock-pos/">Conditions d’utilisation de Bomoi Stock POS</a></p>
