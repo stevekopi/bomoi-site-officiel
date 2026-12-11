@@ -13,6 +13,7 @@ test("static export includes legal pages, assets and IIS configuration without s
   const site = await launchSite();
   for (const [route, title] of [
     ["/confidentialite/exchange-pos/", "Politique de confidentialité de Bomoi Exchange POS"],
+    ["/confidentialite/sigpec-mobile/", "Politique de confidentialité de SIGPEC Mobile"],
     ["/confidentialite/stock-pos/", "Politique de confidentialité de Bomoi Stock POS"],
     ["/confidentialite/bs-client/", "Politique de confidentialité de BS Client"],
     ["/conditions-utilisation/exchange-pos/", "Conditions d’utilisation de Bomoi Exchange POS"],
@@ -139,5 +140,28 @@ test("Exchange POS terms explain change, offline duties and receipts with recipr
     assert.match(await page.text(), /href="\/conditions-utilisation\/exchange-pos\/?"/);
   }
   const unknown = await site.fetch(new Request("https://bomoi.cd/conditions-utilisation/exchange-pos/inconnue/"));
+  assert.equal(unknown.status, 404);
+});
+
+test("SIGPEC Mobile privacy is public, complete and linked from the official site", async () => {
+  const site = await launchSite();
+  const response = await site.fetch(new Request("https://bomoi.cd/confidentialite/sigpec-mobile/"));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Politique de confidentialité de SIGPEC Mobile/);
+  assert.match(html, /cd\.ifodsa\.sigpec/);
+  assert.match(html, /11 décembre 2026/);
+  assert.match(html, /https:\/\/bomoi\.cd\/confidentialite\/sigpec-mobile\//);
+  assert.match(html, /<main[^>]*lang="fr"[^>]*translate="no"/);
+  for (const phrase of ["Données utilisées", "Photos, fichiers et impression", "Stockage hors ligne et synchronisation", "Destinataires des informations", "Conservation", "Vos demandes concernant les données et le compte"])
+    assert.ok(html.includes(phrase), phrase);
+  assert.match(html, /mailto:contact@bomoi\.cd\?subject=SIGPEC/);
+  assert.doesNotMatch(html, /Document provisoire|sigpec-api\.smartmanager\.ovh|apisigpec\.ifodsa\.pro/);
+  for (const route of ["/", "/confidentialite/"]) {
+    const page = await site.fetch(new Request("https://bomoi.cd" + route));
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /href="\/confidentialite\/sigpec-mobile\/"/);
+  }
+  const unknown = await site.fetch(new Request("https://bomoi.cd/confidentialite/sigpec-mobile/inconnue/"));
   assert.equal(unknown.status, 404);
 });

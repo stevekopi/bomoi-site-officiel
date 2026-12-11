@@ -63,6 +63,7 @@ de maintenance. Une sauvegarde de la version précédente permet un retour arri�
 - `/confidentialite/bs-client/` et `/conditions-utilisation/bs-client/` sont accessibles.
 - `/conditions-utilisation/stock-pos/` affiche les conditions d’utilisation de Stock POS sans connexion (URL : `https://bomoi.cd/conditions-utilisation/stock-pos/`).
 - `/confidentialite/stock-pos/` affiche la politique de Stock POS sans connexion (URL Google Play : `https://bomoi.cd/confidentialite/stock-pos/`).
+- `/confidentialite/sigpec-mobile/` affiche la politique de SIGPEC Mobile sans connexion (URL Google Play : `https://bomoi.cd/confidentialite/sigpec-mobile/`, package `cd.ifodsa.sigpec`).
 - `/confidentialite/exchange-pos/` affiche la politique de Bomoi Exchange POS sans connexion (URL Google Play : `https://bomoi.cd/confidentialite/exchange-pos/`, package `cd.bomoi.exchange.pos`).
 - `/conditions-utilisation/exchange-pos/` affiche les conditions de Bomoi Exchange POS sans connexion (URL : `https://bomoi.cd/conditions-utilisation/exchange-pos/`).
 - Une URL inconnue reçoit un HTTP 404.
@@ -79,3 +80,14 @@ Le traitement réel de leurs messages nécessite un service d’envoi dédié.
 
 Références techniques. [Export statique Next.js](https://nextjs.org/docs/app/guides/static-exports)
 et [document par défaut IIS](https://learn.microsoft.com/en-us/iis/configuration/system.webserver/defaultdocument/).
+
+## Demandes de suppression BS Client — 2 décembre 2026
+
+Les demandes sont gérées par Identity et Bomoi Web. URL Google Play cible :
+`https://app.bomoi.cd/suppression-compte/bs-client`.
+La route historique `/suppression-compte/bs-client/` du site officiel reste
+un accès vers cette application ; elle ne recueille aucune demande distincte.
+La politique de confidentialité renvoie directement au parcours Bomoi Web.
+Publier le site après mise en service des API, de leur migration et du frontend,
+puis configurer la politique et les durées dans Identity → Suppressions clients.
+Aucune publication n’est réalisée par la compilation locale.

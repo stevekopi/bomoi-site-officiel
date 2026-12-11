@@ -216,3 +216,15 @@ test("Exchange POS page retains guide chapters and canonical metadata", async ()
   }
   assert.equal((await fetchPage("/documentation/bomoi-exchange-pos/chapter-does-not-exist")).status, 404);
 });
+
+
+test("official site points account deletion to Bomoi Web rather than collecting a separate request", async () => {
+  const response = await fetchPage("/suppression-compte/bs-client");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /href="https:\/\/app.bomoi.cd\/suppression-compte\/bs-client"/);
+  assert.match(html, /Ouvrir la demande et le suivi dans Bomoi Web/);
+  assert.doesNotMatch(html, /subject=Suppression/);
+  const privacy = await fetchPage("/confidentialite/bs-client");
+  assert.match(await privacy.text(), /href="https:\/\/app.bomoi.cd\/suppression-compte\/bs-client"/);
+});

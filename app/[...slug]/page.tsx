@@ -32,10 +32,12 @@ const staticRoutes = [
   "confidentialite/bs-client",
   "confidentialite/stock-pos",
   "confidentialite/exchange-pos",
+  "confidentialite/sigpec-mobile",
   "conditions-utilisation/bs-client",
   "conditions-utilisation/stock-pos",
   "conditions-utilisation/exchange-pos",
   "commentaires/bs-client",
+  "suppression-compte/bs-client",
 ];
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }) {
@@ -47,6 +49,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if(route==="telechargements/bomoi-pos")return {title:"Application Bomoi Stock POS pour Android | Bomoi",description:"Découvrez Bomoi Stock POS pour téléphone, tablette et terminal Android. Consultez son manuel utilisateur. Lien Google Play à venir.",alternates:{canonical:"https://bomoi.cd/telechargements/bomoi-pos"}};
   if (route === "documentation/bomoi-school") return { title: "Bomoi School · Documentation à venir | Bomoi", description: "Espace réservé à la documentation du futur module scolaire Bomoi School. Guides en préparation.", alternates: { canonical: "https://bomoi.cd/documentation/bomoi-school" } };
   if (route === "documentation") return { title: "Documentation Bomoi Stock, Espace client, Exchange, POS et School | Bomoi", description: "Guides et manuels utilisateurs Bomoi Stock, espace client mobile, Bomoi Exchange et Bomoi Stock POS. Espace Bomoi School à venir.", alternates: { canonical: "https://bomoi.cd/documentation" } };
+  if (route === "suppression-compte/bs-client") return {
+    title: "Suppression du compte BS Client et des données | Bomoi",
+    description: "Demandez à Bomoi la suppression de votre compte BS Client et de ses données, même après désinstallation de l’application.",
+    alternates: { canonical: "https://bomoi.cd/suppression-compte/bs-client/" },
+  };
   if (route === "commentaires/bs-client") return {
     title: "Commentaires et assistance BS Client | Bomoi",
     description: "Signalez un problème ou proposez une amélioration de BS Client à l’équipe Bomoi.",
@@ -66,6 +73,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: "Conditions d’utilisation de BS Client | Bomoi",
     description: "Conditions d’accès au compte client, aux entreprises, aux opérations et à la messagerie dans BS Client.",
     alternates: { canonical: "https://bomoi.cd/conditions-utilisation/bs-client/" },
+  };
+  if (route === "confidentialite/sigpec-mobile") return {
+    title: "Politique de confidentialité de SIGPEC Mobile | Bomoi",
+    description: "Données des agents payeurs et des bénéficiaires, paie, régularisations, justificatifs, stockage hors ligne, conservation et demandes relatives aux données dans SIGPEC Mobile.",
+    alternates: { canonical: "https://bomoi.cd/confidentialite/sigpec-mobile/" },
   };
   if (route === "confidentialite/exchange-pos") return {
     title: "Politique de confidentialité de Bomoi Exchange POS | Bomoi",
