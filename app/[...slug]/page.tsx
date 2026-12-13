@@ -1,15 +1,14 @@
 import { notFound } from "next/navigation";
 import { manualCatalog, manualRoutes, legacyStockRoutes, resolveManualRoute } from "../manual/catalog";
 import BomoiSite from "../BomoiSite";
+import { products, productRoutes } from "../products/catalog";
 
 export const dynamicParams = false;
 
 const staticRoutes = [
   "a-propos",
   "produits",
-  "produits/bomoi-stock",
-  "produits/bomoi-immo",
-  "produits/bomoi-ged",
+  ...productRoutes,
   "modules",
   "secteurs",
   "avantages",
@@ -43,6 +42,24 @@ const staticRoutes = [
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;
   const route = slug.join("/");
+  if (route === "produits") return {
+    title: "Produits Bomoi : Web, Stock, Exchange, Finance, Projets et Tontine",
+    description: "Découvrez les produits métier de Bomoi Web et leurs applications mobiles : Stock POS, Exchange POS et BS Client. Usages, fonctions et guides.",
+    alternates: { canonical: "https://bomoi.cd/produits/" },
+  };
+  const product = products.find(item => route === `produits/${item.slug}`);
+  if (product) return {
+    title: `${product.name} · ${product.category.toLocaleLowerCase("fr")} | Bomoi`,
+    description: product.intro,
+    alternates: { canonical: `https://bomoi.cd/produits/${product.slug}/` },
+    openGraph: { type: "website", siteName: "Bomoi", locale: "fr_CD", url: `https://bomoi.cd/produits/${product.slug}/`, title: `${product.name} | Bomoi`, description: product.intro, images: [{ url: product.image, alt: product.imageAlt }] },
+    twitter: { card: "summary_large_image", title: `${product.name} | Bomoi`, description: product.intro, images: [product.image] },
+  };
+  if (route === "abonnements") return {
+    title: "Abonnements par utilisateur et par mois | Bomoi",
+    description: "Bomoi dès 2 utilisateurs : 60 USD/mois pour 2, 25 USD par utilisateur de 3 à 29, puis 20 USD de 30 à 50. Au-delà de 50, tarif à négocier. Simulez votre abonnement.",
+    alternates: { canonical: "https://bomoi.cd/abonnements/" },
+  };
   if(route==="telechargements")return {title:"Applications Android et guides utilisateurs | Bomoi",description:"Découvrez Bomoi Sales Mobile / Stock POS, Bomoi Exchange POS et BS Client. Consultez leurs manuels en attendant les liens Google Play.",alternates:{canonical:"https://bomoi.cd/telechargements"}};
   if(route==="telechargements/bomoi-exchange-pos")return {title:"Application Bomoi Exchange POS pour Android | Bomoi",description:"Bomoi Exchange POS : achats et ventes de devises, opérations hors ligne et manuel utilisateur. Lien Google Play à venir.",alternates:{canonical:"https://bomoi.cd/telechargements/bomoi-exchange-pos"}};
   if(route==="telechargements/bomoi-stock-client")return {title:"Application BS Client pour Android | Bomoi",description:"Découvrez BS Client pour consulter vos commandes, livraisons, paiements et relevés personnels. Manuel disponible et lien Google Play à venir.",alternates:{canonical:"https://bomoi.cd/telechargements/bomoi-stock-client"}};

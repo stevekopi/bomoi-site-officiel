@@ -3,6 +3,8 @@
 
 import { AnchorHTMLAttributes, CSSProperties, FormEvent, useEffect, useState } from "react";
 import i18n from "./i18n";
+import { planCategories, subscriptionQuote } from "./pricing";
+import { products, type Product } from "./products/catalog";
 import PosManual from "./manual/PosManual";
 import DocumentationHub, { SchoolDocumentation } from "./manual/DocumentationHub";
 import { resolveManualRoute } from "./manual/catalog";
@@ -47,6 +49,8 @@ function SiteLink({ href, onClick, ...props }: AnchorHTMLAttributes<HTMLAnchorEl
   return <a href={href} {...props} onClick={event=>{
     onClick?.(event);
     if(!internal||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||props.target)return;
+    // Product pages load their own exported HTML and metadata on static hosts.
+    if(href==="/produits"||href.startsWith("/produits/")||location.pathname==="/produits"||location.pathname.startsWith("/produits/"))return;
     event.preventDefault();
     window.dispatchEvent(new CustomEvent("bomoi:navigate",{detail:href}));
   }}/>;
@@ -205,7 +209,7 @@ function HomePage() {
   return <>
     <section className="hero"><div className="hero-grid"><div className="hero-copy"><span className="eyebrow">ERP MODERNE · MULTISITE</span><h1>Pilotez toute votre entreprise, <span>simplement.</span></h1><p>Bomoi centralise vos stocks, ventes, achats, finances et opérations multisites dans une plateforme claire, rapide et sécurisée.</p><div className="hero-actions"><SiteLink className="btn" href="/demonstration">Demander une démonstration</SiteLink><SiteLink className="btn secondary" href="/modules">Découvrir les modules</SiteLink></div><div className="trust-row"><span>◉ <b>Sécurisé</b></span><span>ϟ <b>Rapide</b></span><span>▦ <b>Multisite</b></span><span>☁ <b>Accessible</b></span></div></div><figure className="hero-product"><div className="screen-browser" aria-hidden="true"><i/><i/><i/><span>app.bomoi.cd</span></div><img src="/bomoi-dashboard.jpg" alt="Tableau de bord réel de Bomoi"/><figcaption>Tableau de bord Bomoi · Vue opérationnelle</figcaption></figure></div></section>
     <TrustedPartnersSlider />
-    <section className="section"><div className="section-heading"><div><span className="eyebrow">UN ERP COMPLET</span><h2>Tout ce qu’il faut pour mieux gérer.</h2></div><p>Des modules reliés entre eux pour suivre l’activité sans multiplier les outils ni ressaisir les mêmes données.</p></div><div className="feature-grid">{modules.slice(0,6).map(m=><SiteLink className="feature-card" href="/modules" key={m.title}><Icon name={m.icon}/><h3>{m.title}</h3><p>{m.desc}</p><span>Explorer <b>→</b></span></SiteLink>)}</div><div className="center"><SiteLink className="text-link" href="/modules">Voir les 15 modules →</SiteLink></div></section>
+    <section className="section"><div className="section-heading"><div><span className="eyebrow">UN ERP COMPLET</span><h2>Tout ce qu’il faut pour mieux gérer.</h2></div><p>Des modules reliés entre eux pour suivre l’activité sans multiplier les outils ni ressaisir les mêmes données.</p></div><div className="feature-grid">{modules.slice(0,6).map(m=><SiteLink className="feature-card" href="/modules" key={m.title}><Icon name={m.icon}/><h3>{m.title}</h3><p>{m.desc}</p><span>Explorer <b>→</b></span></SiteLink>)}</div><div className="center"><SiteLink className="text-link" href="/modules">Voir les fonctionnalités →</SiteLink></div></section>
     <section className="section split-section"><div><span className="eyebrow">UNE VUE À 360°</span><h2>Vos chiffres deviennent des décisions.</h2><p>Bomoi relie les données de chaque service. Vous disposez d’une vision fiable des ventes, du stock, des créances et de la trésorerie, au moment où vous en avez besoin.</p><ul className="check-list"><li>Indicateurs actualisés en temps réel</li><li>Rapports détaillés par site, article ou période</li><li>Contrôle des accès selon les responsabilités</li></ul><SiteLink className="btn secondary" href="/avantages">Pourquoi choisir Bomoi</SiteLink></div><figure className="real-workspace-shot"><img src="/bomoi-workspace.jpg" alt="Espace de travail réel dans Bomoi" loading="lazy"/><figcaption>Un espace centralisé pour toute votre équipe.</figcaption></figure></section>
     <ProductShowcase />
     <section className="section"><div className="section-heading"><div><span className="eyebrow">POUR VOTRE SECTEUR</span><h2>Bomoi s’adapte à votre réalité.</h2></div><p>Une base commune, configurée selon vos flux, vos équipes et votre organisation.</p></div><div className="sector-grid">{sectors.map((s,i)=><SiteLink href="/secteurs" key={s}><span>0{i+1}</span><h3>{s}</h3><b>→</b></SiteLink>)}</div></section>
@@ -241,110 +245,66 @@ function YouTubeSection() {
   </section>;
 }
 
-const products = [
-  {
-    slug: "bomoi-stock", name: "Bomoi Stock", category: "ERP & COMPTABILITÉ", icon: "stock" as IconName,
-    intro: "Un ERP pour relier vos stocks, vos opérations commerciales et votre comptabilité, jusqu’à la génération des états financiers.",
-    highlights: ["Stocks, ventes et achats", "Finances, caisse et comptabilité", "États financiers, clients et fournisseurs"],
-    features: [
-      ["Stocks", "Suivez vos articles, vos entrées, vos sorties et les quantités disponibles."],
-      ["Ventes et achats", "Gérez les ventes et les achats en lien avec vos stocks et vos opérations financières."],
-      ["Finances et caisse", "Suivez les encaissements, les décaissements et les mouvements de caisse."],
-      ["Comptabilité et états financiers", "Tenez votre comptabilité et générez les états financiers pour analyser la situation de votre entreprise."],
-      ["Clients et fournisseurs", "Centralisez la gestion de vos clients et de vos fournisseurs dans le même ERP."],
-    ],
-  },
-  {
-    slug: "bomoi-immo", name: "Bomoi Immo", category: "GESTION DES IMMOBILISATIONS", icon: "multi" as IconName,
-    intro: "Suivez vos immobilisations tout au long de leur cycle de vie, de l’acquisition à la sortie ou à la mise au rebut.",
-    highlights: ["Acquisition et sortie des immobilisations", "Amortissements automatiques et réévaluation", "Transferts entre sites"],
-    features: [
-      ["Acquisition", "Enregistrez vos immobilisations dès leur acquisition pour commencer leur suivi."],
-      ["Amortissements automatiques", "Suivez automatiquement les amortissements de vos immobilisations."],
-      ["Réévaluation", "Gérez la réévaluation de vos immobilisations au cours de leur utilisation."],
-      ["Transferts entre sites", "Suivez les transferts d’immobilisations d’un site à un autre."],
-      ["Sortie et mise au rebut", "Gérez la fin du cycle de vie de chaque immobilisation, jusqu’à sa sortie ou sa mise au rebut."],
-    ],
-  },
-  {
-    slug: "bomoi-ged", name: "Bomoi GED", category: "GESTION ÉLECTRONIQUE DES DOCUMENTS", icon: "report" as IconName,
-    intro: "Organisez le parcours de vos documents, de leur création à leur archivage, et suivez leur circulation dans votre organisation.",
-    highlights: ["Création, classement et archivage", "Transferts entre secteurs, bureaux et agents", "Expiration, notifications et collaboration"],
-    features: [
-      ["Création et classement", "Gérez vos documents dès leur création et organisez leur classement."],
-      ["Circulation des documents", "Suivez les transferts entre les différents secteurs, bureaux et agents."],
-      ["Expiration et notifications", "Suivez les dates d’expiration des documents et les notifications associées."],
-      ["Annotations et commentaires", "Ajoutez des annotations et des commentaires pour accompagner le traitement des documents."],
-      ["Archivage", "Accompagnez les documents jusqu’à leur archivage dans la continuité de leur suivi."],
-    ],
-  },
-];
-
-function ProductsPage() {
-  return <><PageHero eyebrow="NOS PRODUITS" title="Trois logiciels pour vos besoins de gestion." intro="FISA propose Bomoi Stock, Bomoi Immo et Bomoi GED pour gérer votre activité, vos immobilisations et vos documents."/>
-    <section className="section product-catalog" aria-label="Les logiciels Bomoi">{products.map(product => <article className="product-card" key={product.slug}>
-      <Icon name={product.icon}/><span className="eyebrow">{product.category}</span><h2>{product.name}</h2><p>{product.intro}</p>
+function ProductCard({ product }: { product: Product }) {
+  return <article className="product-card catalog-card">
+    <SiteLink className="catalog-image" href={`/produits/${product.slug}`} tabIndex={-1} aria-hidden="true"><img src={product.image} alt="" loading="lazy" width="880" height="587"/></SiteLink>
+    <div className="catalog-card-content"><span className="eyebrow">{product.category}</span><h3><SiteLink href={`/produits/${product.slug}`}>{product.name}</SiteLink></h3><p>{product.intro}</p>
       <ul className="check-list">{product.highlights.map(item => <li key={item}>{item}</li>)}</ul>
-      <SiteLink className="btn secondary" href={`/produits/${product.slug}`} aria-label={`Lire plus sur ${product.name}`}>Lire plus <span aria-hidden="true">→</span></SiteLink>
-    </article>)}</section></>;
+      <SiteLink className="btn secondary" href={`/produits/${product.slug}`} aria-label={`Découvrir ${product.name}`}>Découvrir le produit <span aria-hidden="true">→</span></SiteLink>
+    </div>
+  </article>;
 }
 
-function ProductDetailPage({product}:{product:typeof products[number]}) {
+function ProductsPage() {
+  return <><PageHero eyebrow="L’ENVIRONNEMENT BOMOI" title="Un produit pour chaque métier. Une même vision de votre activité." intro="Bomoi Web réunit des espaces métier distincts. Choisissez les produits adaptés à votre organisation et prolongez les usages sur mobile, pour vos équipes comme pour vos clients."/>
+    <section className="section ecosystem-platform" aria-labelledby="web-platform-title"><div><span className="eyebrow">VOTRE POINT D’ENTRÉE</span><h2 id="web-platform-title">Bomoi Web</h2><p>Retrouvez vos entreprises et vos produits dans un environnement commun. Chaque espace garde ses fonctions, ses données et ses permissions.</p><div className="ecosystem-chips"><span>Accès par responsabilité</span><span>Organisation multisite</span><span>Produits métier dédiés</span></div><SiteLink className="btn" href="/produits/bomoi-web">Découvrir Bomoi Web →</SiteLink></div><figure><img src="/bomoi-workspace.jpg" alt="Espace de travail Bomoi Web" width="1200" height="720"/><figcaption>Capture de l’espace de travail Bomoi.</figcaption></figure></section>
+    <nav className="section catalog-nav" aria-label="Parcourir les produits"><SiteLink href="#produits-metier">Les produits métier <span>05</span></SiteLink><SiteLink href="#applications-mobiles">Les applications mobiles <span>03</span></SiteLink><SiteLink href="#produits-a-venir">À venir</SiteLink></nav>
+    <section className="section catalog-section" id="produits-metier"><div className="section-heading"><div><span className="eyebrow">LES PRODUITS MÉTIER</span><h2>Des espaces conçus pour votre activité.</h2></div><p>Commerce, change, finances, projets ou cotisations : chaque produit répond à des besoins précis.</p></div><div className="product-catalog">{products.filter(product => product.kind === "module").map(product => <ProductCard key={product.slug} product={product}/>)}</div></section>
+    <section className="section catalog-section mobile-catalog" id="applications-mobiles"><div className="section-heading"><div><span className="eyebrow">LES APPLICATIONS MOBILES</span><h2>Au comptoir, sur le terrain et côté client.</h2></div><p>Les applications prolongent Stock ou Exchange. Leurs fonctions et leurs accès dépendent du produit et du rôle de l’utilisateur.</p></div><div className="product-catalog">{products.filter(product => product.kind === "mobile").map(product => <ProductCard key={product.slug} product={product}/>)}</div><p className="catalog-availability">Retrouvez les guides et l’état de disponibilité sur la fiche de chaque application.</p></section>
+    <section className="section upcoming-product" id="produits-a-venir"><div><span className="eyebrow">À VENIR</span><h2>Bomoi School</h2><p>L’espace scolaire Bomoi est à venir. Sa présentation publique sera complétée lorsque son périmètre sera annoncé.</p></div><SiteLink className="btn secondary" href="/documentation/bomoi-school">Consulter l’espace à venir →</SiteLink></section>
+    <CTA/>
+  </>;
+}
+
+function ProductDetailPage({product}:{product:Product}) {
+  const related = product.related.map(slug => products.find(item => item.slug === slug)).filter((item): item is Product => !!item);
   return <><div className="section product-back"><SiteLink className="text-link" href="/produits">← Tous les produits</SiteLink></div>
-    <PageHero eyebrow={product.category} title={product.name} intro={product.intro}/>
-    <section className="section"><div className="section-heading"><h2>Les fonctionnalités de {product.name}</h2></div>
-      <div className="feature-grid">{product.features.map(([title,description]) => <article className="feature-card" key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
-    </section>
-    {product.slug === "bomoi-stock" && <section className="section"><figure className="product-screen"><img src="/bomoi-dashboard.jpg" alt="Tableau de bord de Bomoi Stock" loading="lazy"/><figcaption>Bomoi Stock · Tableau de bord</figcaption></figure></section>}
-    <section className="cta"><div><h2>Découvrez {product.name} en démonstration.</h2><p>Présentez vos besoins à notre équipe et découvrez le logiciel.</p></div><SiteLink className="btn light" href="/demonstration">Demander une démonstration</SiteLink></section>
+    <section className="section product-detail-hero"><div><span className="eyebrow">{product.category}</span><h1>{product.name}</h1><p>{product.intro}</p><div className="product-detail-actions"><SiteLink className="btn" href="/demonstration">Demander une démonstration</SiteLink>{product.guide && <SiteLink className="btn secondary" href={product.guide}>Consulter le guide</SiteLink>}{product.application && <SiteLink className="text-link" href={product.application}>Disponibilité de l’application →</SiteLink>}</div></div><figure><img src={product.image} alt={product.imageAlt} width="880" height="587"/><figcaption>{product.imageCaption}</figcaption></figure></section>
+    <section className="section product-audience"><span className="eyebrow">POUR QUI ?</span><p>{product.audience}</p><div className="ecosystem-chips">{product.highlights.map(item => <span key={item}>{item}</span>)}</div></section>
+    <section className="section product-functions"><div className="section-heading"><div><span className="eyebrow">AU QUOTIDIEN</span><h2>Ce que vous pouvez faire avec {product.name}.</h2></div></div><div className="feature-grid">{product.features.map(([title,description],index) => <article className="feature-card product-feature" key={title}><span className="product-feature-index">{String(index + 1).padStart(2,"0")}</span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
+    <section className="section product-workflow"><div className="section-heading"><div><span className="eyebrow">LE PARCOURS</span><h2>Une activité organisée, étape par étape.</h2></div></div><ol>{product.workflow.map(([title,description],index) => <li key={title}><span>{String(index+1).padStart(2,"0")}</span><h3>{title}</h3><p>{description}</p></li>)}</ol></section>
+    {product.slug === "bomoi-stock" && <section className="section"><div className="section-heading"><div><span className="eyebrow">DANS LE LOGICIEL</span><h2>Des vues pour comprendre votre activité.</h2></div></div><div className="product-evidence-grid">{productScreens.filter(screen => ["Mouvements de stock", "Commandes et livraisons", "Comptabilité intégrée", "Inventaire détaillé"].includes(screen.title)).map(screen => <figure className="product-screen" key={screen.src}><img src={screen.src} alt={`Interface Bomoi Stock — ${screen.title}`} loading="lazy"/><figcaption><div><h3>{screen.title}</h3><p>{screen.text}</p></div></figcaption></figure>)}</div></section>}
+    <section className="section product-conditions"><div><span className="eyebrow">ACCÈS ET UTILISATION</span><h2>Les repères pour votre organisation.</h2></div><ul>{product.conditions.map(condition => <li key={condition}>{condition}</li>)}</ul></section>
+    {related.length > 0 && <section className="section catalog-section"><div className="section-heading"><div><span className="eyebrow">DANS LE MÊME ENVIRONNEMENT</span><h2>À découvrir aussi.</h2></div></div><div className="related-products">{related.map(item => <SiteLink href={`/produits/${item.slug}`} key={item.slug}><span>{item.category}</span><h3>{item.name}</h3><b>Découvrir →</b></SiteLink>)}</div></section>}
+    <section className="cta"><div><h2>Parlons de votre projet avec {product.name}.</h2><p>Notre équipe vous présente le produit et vérifie avec vous les usages, les accès et la configuration adaptés à votre organisation.</p></div><SiteLink className="btn light" href="/demonstration">Demander une démonstration</SiteLink></section>
   </>;
 }
 
 function AboutPage() { return <><PageHero eyebrow="À PROPOS" title="Une gestion plus claire pour des entreprises plus fortes." intro="Bomoi est une plateforme ERP conçue pour aider les organisations à structurer leurs opérations, fiabiliser leurs données et grandir avec maîtrise."/><section className="section prose-grid"><div><h2>Notre raison d’être</h2><p>De nombreuses entreprises pilotent encore leurs activités avec des informations dispersées. Bomoi rassemble ces flux dans un environnement cohérent, adapté aux réalités des équipes et des organisations multisites.</p><p>Notre ambition est simple : rendre les outils de gestion avancés plus accessibles, plus lisibles et réellement utiles au quotidien.</p></div><div className="quote-card"><span>NOTRE VISION</span><blockquote>Faire de la donnée opérationnelle un levier de confiance, de performance et de croissance durable.</blockquote><small>Texte institutionnel provisoire — à valider</small></div></section><section className="section values"><h2>Ce qui guide Bomoi</h2><div className="feature-grid three">{[["Clarté","Une information compréhensible et exploitable."],["Fiabilité","Des données tracées, cohérentes et sécurisées."],["Proximité","Une solution pensée avec les réalités du terrain."]].map(([t,d])=><article className="feature-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></section><CTA/></>; }
 
-function ModulesPage() { const groups=[...new Set(modules.map(m=>m.group))]; return <><PageHero eyebrow="15 MODULES CONNECTÉS" title="Une plateforme. Toute votre activité." intro="Activez les fonctions dont votre entreprise a besoin aujourd’hui et faites évoluer Bomoi avec votre organisation."/><section className="section module-catalog">{groups.map(g=><div className="module-group" key={g}><div><span>{g}</span><small>{modules.filter(m=>m.group===g).length} module(s)</small></div><div>{modules.filter(m=>m.group===g).map(m=><article key={m.title}><Icon name={m.icon}/><div><h3>{m.title}</h3><p>{m.desc}</p></div></article>)}</div></div>)}</section><CTA/></>; }
+function ModulesPage() { const groups=[...new Set(modules.map(m=>m.group))]; return <><PageHero eyebrow="FONCTIONNALITÉS MÉTIER" title="Une plateforme. Toute votre activité." intro="Retrouvez les grandes fonctions de gestion de Bomoi. Leur périmètre dépend du produit choisi et des accès de votre entreprise."/><section className="section module-catalog">{groups.map(g=><div className="module-group" key={g}><div><span>{g}</span><small>{modules.filter(m=>m.group===g).length} module(s)</small></div><div>{modules.filter(m=>m.group===g).map(m=><article key={m.title}><Icon name={m.icon}/><div><h3>{m.title}</h3><p>{m.desc}</p></div></article>)}</div></div>)}</section><CTA/></>; }
 
 function SectorsPage() { const desc=["Centralisez ventes, stocks, caisses et points de vente.","Coordonnez commandes, approvisionnement et livraisons.","Suivez lots, péremptions, articles et mouvements sensibles.","Maîtrisez emplacements, quantités et traçabilité.","Comparez les performances et consolidez les données.","Gérez budgets, actifs, équipes et reporting opérationnel."]; return <><PageHero eyebrow="SECTEURS D’ACTIVITÉ" title="Une solution qui comprend vos opérations." intro="Bomoi s’adapte aux processus de chaque secteur sans perdre la cohérence d’une plateforme intégrée."/><section className="section sector-detail">{sectors.map((s,i)=><article key={s}><span>0{i+1}</span><div><h2>{s}</h2><p>{desc[i]}</p><ul><li>Configuration adaptée</li><li>Rapports par activité</li><li>Accès par responsabilité</li></ul></div></article>)}</section><CTA/></>; }
 
 function AdvantagesPage() { return <><PageHero eyebrow="AVANTAGES" title="Travaillez avec des données fiables, partout." intro="Bomoi réduit les tâches répétitives, fluidifie la collaboration et donne aux responsables une vision consolidée de l’activité."/><section className="section"><div className="benefit-grid large">{benefits.map(([t,d],i)=><article key={t}><span>0{i+1}</span><h3>{t}</h3><p>{d}</p></article>)}</div></section><section className="section comparison"><div><span className="eyebrow">AVANT BOMOI</span><h2>Fichiers dispersés, ressaisies et décisions tardives.</h2></div><div><span className="eyebrow">AVEC BOMOI</span><h2>Une information partagée, tracée et disponible.</h2></div></section><CTA/></>; }
 
-const planCategories = [
-  { name: "Essentiel", desc: "Idéal pour les indépendants et petites structures.", popular: false, tiers: [
-    { users: "1 utilisateur", price: "35" },
-    { users: "2 utilisateurs", price: "65" },
-    { users: "3 utilisateurs", price: "100" },
-    { users: "5 utilisateurs", price: "155" },
-  ] },
-  { name: "Business", desc: "Tout ce qu’il vous faut pour une gestion performante.", popular: true, tiers: [
-    { users: "10 utilisateurs", price: "300" },
-    { users: "20 utilisateurs", price: "550" },
-    { users: "30 utilisateurs", price: "880" },
-  ] },
-  { name: "Enterprise", desc: "Pour les grandes organisations et réseaux multisites.", popular: false, tiers: [
-    { users: "50 utilisateurs", price: "1450" },
-    { users: "100 utilisateurs", price: "2800" },
-  ] },
-];
-const plans = planCategories.flatMap(category => category.tiers.map(tier => ({
-  ...tier, name: category.name, id: `${category.name}-${tier.price}`,
-})));
-
 function PricingPage() {
-  const [selectedPlan, setSelectedPlan] = useState("Business-300");
-  const [categoryChoices, setCategoryChoices] = useState<Record<string, string>>({});
+  const [userCount, setUserCount] = useState("3");
+  const [categoryChoices, setCategoryChoices] = useState<Record<string, number>>({});
   const [requestUrl, setRequestUrl] = useState("");
-  const selected = plans.find(plan => plan.id === selectedPlan) ?? plans[4];
+  const selected = subscriptionQuote(Number(userCount));
+  const priceLabel = selected?.total === null ? "À négocier" : `${selected?.total ?? "—"} USD / mois`;
 
-  function choosePlan(id: string) {
-    const plan = plans.find(item => item.id === id);
-    if (!plan) return;
-    setSelectedPlan(id);
-    setCategoryChoices(choices => ({ ...choices, [plan.name]: plan.price }));
+  function chooseUsers(value: string) {
+    setUserCount(value);
+    const quote = subscriptionQuote(Number(value));
+    if (quote && quote.users <= 50) setCategoryChoices(choices => ({ ...choices, [quote.name]: quote.users }));
     setRequestUrl("");
   }
 
   function prepareSubscription(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!selected) return;
     const data = new FormData(event.currentTarget);
     const details = [
       "Bonjour Bomoi,",
@@ -352,8 +312,9 @@ function PricingPage() {
       "Je souhaite finaliser une demande d’abonnement.",
       `Plan : ${selected.name}`,
       `Utilisateurs : ${selected.users}`,
-      `Abonnement mensuel (1 site inclus) : ${selected.price} USD`,
-      "Multisite et frais de mise en service : à confirmer séparément.",
+      `Tarif par utilisateur / mois : ${selected.rate === null ? "à négocier" : `${selected.rate} USD`}`,
+      `Abonnement mensuel : ${priceLabel}`,
+      "Frais de mise en service : sur devis, à confirmer séparément.",
       `Entreprise : ${data.get("company")}`,
       `Responsable : ${data.get("name")}`,
       `E-mail : ${data.get("email")}`,
@@ -369,26 +330,32 @@ function PricingPage() {
   }
 
   return <>
-    <PageHero eyebrow="ABONNEMENT MENSUEL" title="Choisissez le plan adapté à votre équipe." intro="Des offres simples et évolutives pour gérer votre entreprise avec Bomoi, quelle que soit sa taille."/>
+    <PageHero eyebrow="PAR UTILISATEUR · PAR MOIS" title="Un abonnement à la taille de votre équipe." intro="À partir de 2 utilisateurs. Trois familles, un tarif déterminé uniquement par le nombre d’utilisateurs."/>
     <section className="section pricing-section">
       <div className="plan-grid">{planCategories.map(category => {
-        const tier = category.tiers.find(item => item.price === categoryChoices[category.name]) ?? category.tiers[0];
+        const users = categoryChoices[category.name] ?? category.min;
         return <article className={category.popular ? "plan-card popular" : "plan-card"} key={category.name}>
           {category.popular && <span className="popular-badge">POPULAIRE</span>}
           <div className="plan-users" aria-hidden="true">●●●</div>
           <h2>{category.name}</h2>
+          <p className="user-count">{category.range}</p>
+          <div className="plan-price"><strong>{category.rate}</strong><span><b>USD</b>par utilisateur / mois</span></div>
+          <p className="plan-desc">{category.desc}</p>
           <label className="plan-selector" htmlFor={`users-${category.name}`}>Nombre d’utilisateurs
-            <select id={`users-${category.name}`} value={tier.price} onChange={event => choosePlan(`${category.name}-${event.target.value}`)}>
-              {category.tiers.map(option => <option key={option.price} value={option.price}>{option.users} — {option.price} USD/mois</option>)}
+            <select id={`users-${category.name}`} value={users} onChange={event => chooseUsers(event.target.value)}>
+              {Array.from({ length: category.max - category.min + 1 }, (_, i) => category.min + i).map(count => <option key={count} value={count}>{count} utilisateurs — {count * category.rate} USD/mois</option>)}
             </select>
           </label>
-          <div className="plan-price" aria-live="polite" aria-atomic="true" key={tier.price}><strong>{tier.price}</strong><span><b>USD</b>par mois</span></div>
-          <p className="plan-desc">{category.desc}</p>
-          <SiteLink className={category.popular ? "btn" : "btn secondary"} href="#souscription" onClick={() => choosePlan(`${category.name}-${tier.price}`)}>Choisir {category.name}</SiteLink>
+          <SiteLink className={category.popular ? "btn" : "btn secondary"} href="#souscription" onClick={() => chooseUsers(String(users))}>Choisir {category.name}</SiteLink>
         </article>;
       })}</div>
-      <div className="plans-included"><span>✓ 1 site inclus</span><span>✓ Mises à jour régulières</span><span>✓ Sauvegardes automatiques</span><span>✓ Support dédié</span><span>✓ Accès partout, tout le temps</span><span>✓ Hébergement sécurisé</span></div>
-      <section className="multisite-pricing" aria-labelledby="multisite-title"><div className="multisite-heading"><div><span className="eyebrow">TARIFICATION MULTISITE</span><h2 id="multisite-title">Un prix simple, même lorsque votre réseau grandit.</h2></div><p>Chaque abonnement comprend un site. Les utilisateurs sont partagés entre tous les sites, dans la limite du forfait choisi.</p></div><div className="multisite-grid"><div className="multisite-table-wrap"><table><thead><tr><th>Configuration</th><th>Supplément mensuel</th></tr></thead><tbody><tr><td>1 site</td><td><strong>Inclus</strong></td></tr><tr><td>2 à 3 sites</td><td><strong>+50 USD</strong> par site supplémentaire</td></tr><tr><td>4 à 10 sites</td><td><strong>+40 USD</strong> par site supplémentaire</td></tr><tr><td>Plus de 10 sites</td><td><strong>Sur devis</strong></td></tr></tbody></table></div><div className="multisite-examples"><span className="eyebrow">EXEMPLES</span><article><div><b>Business · 3 sites</b><small>10 utilisateurs partagés</small></div><strong>400 USD<small>/mois</small></strong></article><article><div><b>Business · 5 sites</b><small>20 utilisateurs partagés</small></div><strong>710 USD<small>/mois</small></strong></article><article><div><b>Business · 10 sites</b><small>30 utilisateurs partagés</small></div><strong>1 240 USD<small>/mois</small></strong></article></div></div><p className="multisite-detail"><b>À savoir :</b> un point de vente supplémentaire et une société juridiquement distincte n’impliquent pas la même complexité. Les configurations avec comptabilités séparées, reprises de données ou règles propres à chaque entité font l’objet d’un devis personnalisé.</p></section>
+      <div className="pricing-quote-link"><p>Plus de 50 utilisateurs ? Un tarif à négocier avec notre équipe.</p><SiteLink className="btn secondary" href="#souscription" onClick={() => chooseUsers("51")}>Discuter de mon projet</SiteLink></div>
+      <section className="pricing-calculator" aria-labelledby="calculator-title">
+        <div><span className="eyebrow">SIMULATEUR D’ABONNEMENT</span><h2 id="calculator-title">Combien pour votre équipe ?</h2><p>Le tarif du palier s’applique à tous les utilisateurs, dès le premier. Aucun supplément mensuel par site.</p><label htmlFor="calculator-users">Nombre d’utilisateurs</label><input id="calculator-users" type="number" min="2" step="1" value={userCount} onChange={event => chooseUsers(event.target.value)} aria-describedby="calculator-help"/><small id="calculator-help">Minimum : 2 utilisateurs. Au-delà de 50, tarif à négocier.</small></div>
+        <div className="pricing-calculator-result" aria-live="polite" aria-atomic="true" key={userCount}>{selected ? <><span>{selected.name} · {selected.users} utilisateurs</span><strong>{priceLabel}</strong><p>{selected.rate === null ? "Contactez notre équipe pour définir votre tarif." : `${selected.users} utilisateurs × ${selected.rate} USD par utilisateur / mois`}</p><SiteLink className="btn" href="#souscription">{selected.rate === null ? "Demander un devis" : "Préparer ma demande"}</SiteLink></> : <p role="status">Saisissez un nombre entier d’au moins 2 utilisateurs.</p>}</div>
+        <p className="pricing-threshold-note">À 30 utilisateurs, le tarif de toute l’équipe passe à 20 USD : 29 utilisateurs = 725 USD/mois ; 30 utilisateurs = 600 USD/mois.</p>
+      </section>
+      <div className="plans-included"><span>✓ Sans supplément mensuel par site</span><span>✓ Mises à jour régulières</span><span>✓ Sauvegardes automatiques</span><span>✓ Support dédié</span><span>✓ Accès partout, tout le temps</span><span>✓ Hébergement sécurisé</span></div>
       <aside className="acquisition-note" aria-labelledby="acquisition-title"><div className="acquisition-icon" aria-hidden="true">＋</div><div><span className="eyebrow">MISE EN SERVICE SUR MESURE</span><h2 id="acquisition-title">Un coût d’acquisition adapté à votre projet.</h2><p>Un coût initial s’ajoute à l’abonnement mensuel. Il est établi sur devis selon les besoins et la complexité du projet.</p><ul><li>Déploiement de la solution</li><li>Formation des équipes</li><li>Paramétrage personnalisé</li><li>Niveau de détail comptable retenu</li></ul></div></aside>
       <div className="billing-note"><div><span className="eyebrow">SÉCURISÉ · FIABLE · ÉVOLUTIF</span><h2>Tout ce qu’il faut pour avancer sereinement.</h2><p>Tous les plans incluent les mises à jour, la sauvegarde automatique et le support.</p></div><div><b>Facturation mensuelle</b><span>Sans engagement</span><span>Résiliez à tout moment</span></div></div>
     </section>
@@ -396,10 +363,10 @@ function PricingPage() {
       <div className="subscription-heading"><div><span className="eyebrow">SOUSCRIPTION</span><h2>Préparez votre abonnement.</h2><p>Renseignez les coordonnées de votre entreprise et du payeur. L’équipe Bomoi vous contactera pour confirmer l’activation.</p></div><ol aria-label="Étapes de souscription"><li className="done"><b>1</b>Plan</li><li className="active"><b>2</b>Coordonnées</li><li><b>3</b>Confirmation</li></ol></div>
       {requestUrl ? <div className="subscription-success"><span aria-hidden="true">✓</span><div><small>DEMANDE PRÊTE</small><h3>Aucune transaction n’a été effectuée.</h3><p>Vos coordonnées sont prêtes à être envoyées à l’équipe Bomoi. Vous pourrez confirmer le paiement avec elle dès qu’elle vous contacte.</p><div className="subscription-actions"><SiteLink className="btn" href={requestUrl}>Envoyer la demande par e-mail</SiteLink><button className="btn secondary" type="button" onClick={()=>setRequestUrl("")}>Modifier les coordonnées</button></div></div></div> :
       <form className="subscription-checkout" onSubmit={prepareSubscription}>
-        <aside className="subscription-summary"><span className="eyebrow">VOTRE CHOIX</span><h3 key={selected.name}>{selected.name}</h3><p key={selected.id}>{selected.users}</p><div key={selected.price}><strong>{selected.price}</strong><span><b>USD</b> / mois</span></div><ul><li>Mises à jour incluses</li><li>Sauvegarde automatique</li><li>Support Bomoi</li><li>Sans engagement</li></ul><small>Le montant mensuel et les frais d’acquisition sur devis seront confirmés par l’équipe Bomoi avant activation.</small></aside>
+        <aside className="subscription-summary" aria-live="polite" aria-atomic="true" key={userCount}><span className="eyebrow">VOTRE CHOIX</span><h3>{selected?.name ?? "Votre équipe"}</h3><p>{selected ? `${selected.users} utilisateurs` : "Minimum : 2 utilisateurs"}</p><div><strong className={selected?.total === null ? "quote-price" : ""}>{selected?.total === null ? "À négocier" : selected?.total ?? "—"}</strong>{selected?.total !== null && <span><b>USD</b> / mois</span>}</div>{selected?.rate != null && <p className="subscription-rate">{selected.rate} USD par utilisateur / mois</p>}<ul><li>Mises à jour incluses</li><li>Sauvegarde automatique</li><li>Support Bomoi</li><li>Sans engagement</li></ul><small>Le montant mensuel et les frais d’acquisition sur devis seront confirmés par l’équipe Bomoi avant activation.</small></aside>
         <div className="subscription-form">
           <div className="form-section-title"><span>01</span><div><h3>Entreprise et responsable</h3><p>Les informations nécessaires pour créer votre dossier.</p></div></div>
-          <div className="form-row"><label>Plan choisi<select name="plan" value={selectedPlan} onChange={event=>choosePlan(event.target.value)}>{planCategories.map(category=><optgroup label={category.name} key={category.name}>{plans.filter(plan=>plan.name===category.name).map(plan=><option value={plan.id} key={plan.id}>{plan.name} — {plan.users} — {plan.price} USD/mois</option>)}</optgroup>)}</select></label><label>Nom de l’entreprise<input name="company" required autoComplete="organization" placeholder="Ex. Société Bomoi"/></label></div>
+          <div className="form-row"><label>Nombre d’utilisateurs<input name="users" type="number" min="2" step="1" required value={userCount} onChange={event => chooseUsers(event.target.value)}/></label><label>Nom de l’entreprise<input name="company" required autoComplete="organization" placeholder="Ex. Société Bomoi"/></label></div>
           <div className="form-row"><label>Nom du responsable<input name="name" required autoComplete="name" placeholder="Nom et prénom"/></label><label>Adresse e-mail<input name="email" type="email" required autoComplete="email" placeholder="nom@entreprise.cd"/></label></div>
           <div className="form-row"><label>Téléphone / WhatsApp<input name="phone" type="tel" required autoComplete="tel" placeholder="+243 ..."/></label><label>Ville et pays<input name="location" required autoComplete="address-level2" placeholder="Kinshasa, RDC"/></label></div>
           <div className="form-section-title payment-title"><span>02</span><div><h3>Coordonnées de paiement</h3><p>Choisissez le moyen que vous souhaitez utiliser après confirmation.</p></div></div>
@@ -407,7 +374,7 @@ function PricingPage() {
           <div className="form-row"><label>Nom du payeur<input name="payerName" required autoComplete="name" placeholder="Titulaire du compte"/></label><label>Téléphone ou référence du payeur<input name="payerReference" required placeholder="Numéro Mobile Money ou référence"/></label></div>
           <div className="temporary-payment-note"><b>Paiement bientôt automatisé</b><p>Cette étape prépare uniquement votre demande. Aucun débit n’est réalisé et nous ne demandons jamais votre code PIN ni vos données de carte. Les API de paiement seront ajoutées ultérieurement.</p></div>
           <label className="subscription-consent"><input type="checkbox" required/><span>J’accepte d’être contacté par Bomoi pour confirmer l’abonnement et les modalités de paiement.</span></label>
-          <button className="btn subscription-submit" type="submit">Préparer ma demande <span aria-hidden="true">→</span></button>
+          <button className="btn subscription-submit" type="submit" disabled={!selected}>Préparer ma demande <span aria-hidden="true">→</span></button>
         </div>
       </form>}
     </section>
@@ -431,7 +398,7 @@ function DocumentationPage() { return <DocumentationHub />; }
 
 function FormPage({type}:{type:"demo"|"contact"}) { const [sent,setSent]=useState(false); function submit(e:FormEvent){e.preventDefault();setSent(true)} const demo=type==="demo"; return <><PageHero eyebrow={demo?"DÉMONSTRATION":"CONTACT"} title={demo?"Découvrez Bomoi avec vos propres enjeux.":"Parlons de votre projet."} intro={demo?"Présentez-nous votre activité et recevez une démonstration adaptée à vos flux.":"Une question sur Bomoi, ses modules ou son déploiement ? Notre équipe vous répond."}/><section className="section form-layout"><div><h2>{demo?"Une présentation personnalisée":"Nous sommes à votre écoute"}</h2><p>{demo?"Pendant la démonstration, nous parcourrons les modules correspondant à votre secteur, vos sites et vos priorités.":"Appelez-nous, écrivez-nous ou retrouvez Bomoi sur les réseaux sociaux."}</p><ul className="check-list"><li>Échange sur vos processus actuels</li><li>Présentation des modules pertinents</li><li>Réponses à vos questions techniques</li></ul><div className="contact-card"><small>CONTACT DIRECT</small><SiteLink href={contact.phoneHref}><b>{contact.phoneLabel}</b></SiteLink><SiteLink href={`mailto:${contact.email}`}>{contact.email}</SiteLink><span>Kinshasa, République démocratique du Congo</span><div className="social-links"><SiteLink href={contact.youtube} target="_blank" rel="noreferrer">YouTube ↗</SiteLink><SiteLink href={contact.tiktok} target="_blank" rel="noreferrer">TikTok ↗</SiteLink><SiteLink href={contact.facebook} target="_blank" rel="noreferrer">Facebook ↗</SiteLink></div></div></div>{sent?<div className="success"><span>✓</span><h2>Demande enregistrée</h2><p>Merci. Dans la version finale, cette demande sera transmise à l’équipe Bomoi.</p><button className="btn" onClick={()=>setSent(false)}>Nouvelle demande</button></div>:<form onSubmit={submit}><div className="form-row"><label>Prénom et nom<input required placeholder="Votre nom"/></label><label>Entreprise<input required placeholder="Nom de l’entreprise"/></label></div><div className="form-row"><label>Adresse e-mail<input required type="email" placeholder="vous@entreprise.com"/></label><label>Téléphone<input placeholder="+243 ..."/></label></div>{demo&&<div className="form-row"><label>Secteur<select defaultValue=""><option value="" disabled>Sélectionner</option>{sectors.map(s=><option key={s}>{s}</option>)}</select></label><label>Nombre de sites<select><option>1 site</option><option>2 à 5 sites</option><option>6 à 20 sites</option><option>Plus de 20 sites</option></select></label></div>}<label>Votre message<textarea required rows={5} placeholder={demo?"Décrivez brièvement votre activité et vos besoins...":"Comment pouvons-nous vous aider ?"}/></label><button className="btn" type="submit">{demo?"Envoyer ma demande":"Envoyer le message"}</button><small className="form-note">Formulaire de démonstration — connexion au service d’envoi à prévoir.</small></form>}</section></>; }
 
-function FAQPage() { const qs=[["À quelles entreprises Bomoi s’adresse-t-il ?","Aux commerces, distributeurs, pharmacies, dépôts, entrepôts et organisations qui souhaitent centraliser leur gestion, y compris avec plusieurs sites."],["Peut-on utiliser seulement certains modules ?","Oui. La configuration peut être adaptée aux besoins actuels de l’entreprise et évoluer progressivement."],["Bomoi fonctionne-t-il sur mobile ?","L’interface web est responsive et l’application Bomoi Sales Mobile est prévue pour les équipes commerciales Android et iOS."],["Les droits des utilisateurs sont-ils configurables ?","Oui. Les rôles et permissions permettent de contrôler l’accès aux fonctions et opérations sensibles."],["Bomoi propose-t-il une API ?","Oui. Des API et mécanismes d’intégration permettent de relier Bomoi à d’autres services."],["Comment obtenir une démonstration ?","Remplissez le formulaire de démonstration. L’équipe Bomoi vous contactera pour comprendre votre contexte."]]; return <><PageHero eyebrow="QUESTIONS FRÉQUENTES" title="Les réponses à vos premières questions." intro="Tout ce qu’il faut savoir avant de découvrir Bomoi plus en détail."/><section className="section faq">{qs.map(([q,a],i)=><details key={q} open={i===0}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</section><CTA/></>; }
+function FAQPage() { const qs=[["À quelles entreprises Bomoi s’adresse-t-il ?","Aux commerces, distributeurs, pharmacies, dépôts, entrepôts et organisations qui souhaitent centraliser leur gestion, y compris avec plusieurs sites."],["Peut-on utiliser seulement certains modules ?","Oui. La configuration peut être adaptée aux besoins actuels de l’entreprise et évoluer progressivement."],["Bomoi fonctionne-t-il sur mobile ?","L’interface web s’adapte aux petits écrans. Stock POS, Exchange POS et BS Client prolongent les usages sur mobile ; consultez leurs fiches pour les fonctions et la disponibilité."],["Les droits des utilisateurs sont-ils configurables ?","Oui. Les rôles et permissions permettent de contrôler l’accès aux fonctions et opérations sensibles."],["Bomoi propose-t-il une API ?","Oui. Des API et mécanismes d’intégration permettent de relier Bomoi à d’autres services."],["Comment obtenir une démonstration ?","Remplissez le formulaire de démonstration. L’équipe Bomoi vous contactera pour comprendre votre contexte."]]; return <><PageHero eyebrow="QUESTIONS FRÉQUENTES" title="Les réponses à vos premières questions." intro="Tout ce qu’il faut savoir avant de découvrir Bomoi plus en détail."/><section className="section faq">{qs.map(([q,a],i)=><details key={q} open={i===0}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</section><CTA/></>; }
 
 function WhatsAppButton() {
   const message = encodeURIComponent("Bonjour Bomoi, je souhaite obtenir plus d’informations sur vos solutions.");
