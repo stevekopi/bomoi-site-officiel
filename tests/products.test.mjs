@@ -64,6 +64,13 @@ test("product descriptions keep financial scopes and mobile availability explici
   for (const slug of ["bomoi-stock-pos", "bomoi-exchange-pos", "bomoi-stock-client"]) {
     const html = await (await fetchPage(`/produits/${slug}/`)).text();
     assert.match(html, /Disponibilité de l’application/);
-    assert.doesNotMatch(html, /\.apk|play\.google\.com/);
+    assert.doesNotMatch(html, /\.apk/);
+    if (slug === "bomoi-exchange-pos") {
+      assert.doesNotMatch(html, /play\.google\.com/);
+    } else {
+      const packageId = slug === "bomoi-stock-pos" ? "com.bomoi.stock.pos" : "com.bomoi.stock.customer";
+      assert.ok(html.includes(`href="https://play.google.com/store/apps/details?id=${packageId}"`));
+      assert.match(html, /Télécharger sur Google Play/);
+    }
   }
 });

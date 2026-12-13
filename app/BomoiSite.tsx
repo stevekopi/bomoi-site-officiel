@@ -5,6 +5,7 @@ import { AnchorHTMLAttributes, CSSProperties, FormEvent, useEffect, useState } f
 import i18n from "./i18n";
 import { planCategories, subscriptionQuote } from "./pricing";
 import { products, type Product } from "./products/catalog";
+import { mobileApplications } from "./downloads/catalog";
 import PosManual from "./manual/PosManual";
 import DocumentationHub, { SchoolDocumentation } from "./manual/DocumentationHub";
 import { resolveManualRoute } from "./manual/catalog";
@@ -246,11 +247,13 @@ function YouTubeSection() {
 }
 
 function ProductCard({ product }: { product: Product }) {
+  const mobileApp = mobileApplications.find(app => product.application === `/telechargements/${app.id}`);
   return <article className="product-card catalog-card">
     <SiteLink className="catalog-image" href={`/produits/${product.slug}`} tabIndex={-1} aria-hidden="true"><img src={product.image} alt="" loading="lazy" width="880" height="587"/></SiteLink>
     <div className="catalog-card-content"><span className="eyebrow">{product.category}</span><h3><SiteLink href={`/produits/${product.slug}`}>{product.name}</SiteLink></h3><p>{product.intro}</p>
       <ul className="check-list">{product.highlights.map(item => <li key={item}>{item}</li>)}</ul>
       <SiteLink className="btn secondary" href={`/produits/${product.slug}`} aria-label={`Découvrir ${product.name}`}>Découvrir le produit <span aria-hidden="true">→</span></SiteLink>
+      {mobileApp?.googlePlayUrl && <SiteLink className="btn catalog-store-link" href={mobileApp.googlePlayUrl} target="_blank" rel="noopener noreferrer" aria-label={`Télécharger ${product.name} sur Google Play`}>Télécharger sur Google Play ↗</SiteLink>}
     </div>
   </article>;
 }
@@ -267,9 +270,10 @@ function ProductsPage() {
 }
 
 function ProductDetailPage({product}:{product:Product}) {
+  const mobileApp = mobileApplications.find(app => product.application === `/telechargements/${app.id}`);
   const related = product.related.map(slug => products.find(item => item.slug === slug)).filter((item): item is Product => !!item);
   return <><div className="section product-back"><SiteLink className="text-link" href="/produits">← Tous les produits</SiteLink></div>
-    <section className="section product-detail-hero"><div><span className="eyebrow">{product.category}</span><h1>{product.name}</h1><p>{product.intro}</p><div className="product-detail-actions"><SiteLink className="btn" href="/demonstration">Demander une démonstration</SiteLink>{product.guide && <SiteLink className="btn secondary" href={product.guide}>Consulter le guide</SiteLink>}{product.application && <SiteLink className="text-link" href={product.application}>Disponibilité de l’application →</SiteLink>}</div></div><figure><img src={product.image} alt={product.imageAlt} width="880" height="587"/><figcaption>{product.imageCaption}</figcaption></figure></section>
+    <section className="section product-detail-hero"><div><span className="eyebrow">{product.category}</span><h1>{product.name}</h1><p>{product.intro}</p><div className="product-detail-actions">{mobileApp?.googlePlayUrl ? <SiteLink className="btn" href={mobileApp.googlePlayUrl} target="_blank" rel="noopener noreferrer">Télécharger sur Google Play ↗</SiteLink> : <SiteLink className="btn" href="/demonstration">Demander une démonstration</SiteLink>}{product.guide && <SiteLink className="btn secondary" href={product.guide}>Consulter le guide</SiteLink>}{product.application && <SiteLink className="text-link" href={product.application}>Disponibilité de l’application →</SiteLink>}</div></div><figure><img src={product.image} alt={product.imageAlt} width="880" height="587"/><figcaption>{product.imageCaption}</figcaption></figure></section>
     <section className="section product-audience"><span className="eyebrow">POUR QUI ?</span><p>{product.audience}</p><div className="ecosystem-chips">{product.highlights.map(item => <span key={item}>{item}</span>)}</div></section>
     <section className="section product-functions"><div className="section-heading"><div><span className="eyebrow">AU QUOTIDIEN</span><h2>Ce que vous pouvez faire avec {product.name}.</h2></div></div><div className="feature-grid">{product.features.map(([title,description],index) => <article className="feature-card product-feature" key={title}><span className="product-feature-index">{String(index + 1).padStart(2,"0")}</span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
     <section className="section product-workflow"><div className="section-heading"><div><span className="eyebrow">LE PARCOURS</span><h2>Une activité organisée, étape par étape.</h2></div></div><ol>{product.workflow.map(([title,description],index) => <li key={title}><span>{String(index+1).padStart(2,"0")}</span><h3>{title}</h3><p>{description}</p></li>)}</ol></section>

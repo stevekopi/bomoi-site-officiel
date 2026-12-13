@@ -164,25 +164,37 @@ test("Client mobile guide has searchable chapters, canonical URLs, navigation, P
   const pdf = await readFile(new URL("../public/documentation/bomoi-stock-client-manuel-utilisateur.pdf", import.meta.url));
   assert.equal(pdf.subarray(0,5).toString(), "%PDF-"); assert.ok(pdf.length > 20000);
 });
-test("application pages expose pending Google Play access and guides without APK downloads", async () => {
+test("application pages link published apps to Google Play and retain guides without APK downloads", async () => {
   for (const [application, manual] of [["bomoi-pos", "pos"], ["bomoi-exchange-pos", "exchange-pos"], ["bomoi-stock-client", "stock-client"]]) {
     const response = await fetchPage(`/telechargements/${application}`);
     assert.equal(response.status, 200);
     const html = await response.text();
-    assert.match(html, /Google Play — à venir/);
-    assert.match(html, /<button[^>]*disabled/);
+    if (application === "bomoi-exchange-pos") {
+      assert.match(html, /Google Play — à venir/);
+      assert.match(html, /<button[^>]*disabled/);
+      assert.doesNotMatch(html, /play\.google\.com/);
+    } else {
+      const packageId = application === "bomoi-pos" ? "com.bomoi.stock.pos" : "com.bomoi.stock.customer";
+      assert.ok(html.includes(`href="https://play.google.com/store/apps/details?id=${packageId}"`));
+      assert.match(html, /Télécharger sur Google Play/);
+      assert.doesNotMatch(html, /Google Play — à venir|<button[^>]*disabled/);
+    }
     assert.ok(html.includes(`/documentation/bomoi-${manual}`));
     assert.doesNotMatch(html, /href="[^"]*\.(?:apk|ipa)|download-statistic|expo\.dev\/artifacts/);
   }
 });
 
-test("application hub exposes pending Google Play access, guides and PDFs", async () => {
+test("application hub exposes both Google Play links, guides and PDFs", async () => {
   const response = await fetchPage("/telechargements");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /https:\/\/bomoi.cd\/telechargements/);
   assert.doesNotMatch(html, /download-statistic|href="[^"]*\.apk/);
   assert.match(html, /Google Play/);
+  for (const packageId of ["com.bomoi.stock.pos", "com.bomoi.stock.customer"]) {
+    assert.ok(html.includes(`href="https://play.google.com/store/apps/details?id=${packageId}"`));
+  }
+  assert.equal((html.match(/Google Play · À venir/g) ?? []).length, 1);
   for (const [id, manual] of [
     ["bomoi-pos", "pos"],
     ["bomoi-exchange-pos", "exchange-pos"],

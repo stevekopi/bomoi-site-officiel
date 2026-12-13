@@ -209,3 +209,5 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-system);font-weight:700;letter-spacing:
 
 .download-option details{max-width:100%;font-size:12px}.download-option summary{cursor:pointer;color:var(--blue)}.download-option code{display:block;overflow-wrap:anywhere;font-size:11px;line-height:1.6;margin-top:10px}
 .download-hub .download-option h2{min-height:2.8em}.download-hub .download-option>p{flex:initial}.download-hub .download-option>p:first-of-type{min-height:6.6em}
+
+.catalog-card .catalog-store-link{margin-top:12px}

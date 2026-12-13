@@ -1,12 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
 "use client";
-type DownloadApplication = "bomoi-pos" | "bomoi-exchange-pos" | "bomoi-stock-client";
-
-const applications = [
-  { id: "bomoi-pos", manual: "pos", name: "Bomoi Sales Mobile / Stock POS", description: "Ventes, encaissements, reçus et synchronisation pour vos équipes commerciales." },
-  { id: "bomoi-exchange-pos", manual: "exchange-pos", name: "Bomoi Exchange POS", description: "Achats et ventes de devises, reçus et opérations hors ligne pour les agents de change." },
-  { id: "bomoi-stock-client", manual: "stock-client", name: "Bomoi Stock Client", description: "Commandes, livraisons, paiements et relevés personnels de vos clients." },
-] satisfies { id: DownloadApplication; manual: string; name: string; description: string }[];
+import { mobileApplications as applications, type DownloadApplication } from "./catalog";
 
 export function MobileDownloadsHub() {
   return <main className="pos-downloads download-hub notranslate" lang="fr" translate="no">
@@ -14,13 +8,14 @@ export function MobileDownloadsHub() {
       <img src="/bomoi-logo.png" alt="Bomoi" width="76" height="76"/>
       <span className="eyebrow">APPLICATIONS ANDROID</span>
       <h1>Les applications Bomoi.<br/><span>Leurs guides, au même endroit.</span></h1>
-      <p>Retrouvez les applications Bomoi et leurs manuels. Les liens Google Play seront ajoutés après leur publication.</p>
+      <p>Téléchargez BS POS et BS Client sur Google Play, et retrouvez les guides de toutes les applications Bomoi.</p>
     </section>
     <section className="download-options" aria-label="Applications Android Bomoi">
-      {applications.map(app => <article key={app.id} className="download-option unavailable">
-        <span className="version">Google Play · À venir</span>
+      {applications.map(app => <article key={app.id} className={`download-option ${app.googlePlayUrl ? "available" : "unavailable"}`}>
+        <span className="version">{app.googlePlayUrl ? "Disponible sur Google Play" : "Google Play · À venir"}</span>
         <h2>{app.name}</h2>
         <p>{app.description}</p>
+        {app.googlePlayUrl && <a className="btn" href={app.googlePlayUrl} target="_blank" rel="noopener noreferrer" aria-label={`Télécharger ${app.name} sur Google Play`}>Télécharger sur Google Play ↗</a>}
         <p><a href={`/telechargements/${app.id}`}>Découvrir l’application</a></p>
         <p><a href={`/documentation/bomoi-${app.manual}`}>Lire le manuel</a></p>
         <a href={`/documentation/bomoi-${app.manual}-manuel-utilisateur.pdf`} download>Télécharger le manuel PDF</a>
@@ -40,11 +35,10 @@ export function MobileDownloadsPage({ application }: { application: DownloadAppl
       <p>{app.description}</p>
     </section>
     <section className="download-options" aria-label={app.name}>
-      <article className="download-option unavailable">
-        <span className="version">À venir</span>
+      <article className={`download-option ${app.googlePlayUrl ? "available" : "unavailable"}`}>
+        <span className="version">{app.googlePlayUrl ? "Disponible" : "À venir"}</span>
         <h2>Google Play Store</h2>
-        <p>Le lien sera disponible ici après la publication de l’application sur Google Play.</p>
-        <button className="btn secondary" disabled>Google Play — à venir</button>
+        {app.googlePlayUrl ? <><p>Retrouvez {app.name} sur Google Play pour l’installer sur votre appareil Android.</p><a className="btn" href={app.googlePlayUrl} target="_blank" rel="noopener noreferrer">Télécharger sur Google Play ↗</a></> : <><p>Le lien sera disponible ici après la publication de l’application sur Google Play.</p><button className="btn secondary" disabled>Google Play — à venir</button></>}
       </article>
       <article className="download-option available">
         <h2>Manuel utilisateur</h2>
