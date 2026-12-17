@@ -31,6 +31,7 @@ const staticRoutes = [
   "confidentialite/bs-client",
   "confidentialite/stock-pos",
   "confidentialite/exchange-pos",
+  "confidentialite/bomoi-tontine",
   "confidentialite/sigpec-mobile",
   "conditions-utilisation/bs-client",
   "conditions-utilisation/stock-pos",
@@ -90,6 +91,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: "Conditions d’utilisation de BS Client | Bomoi",
     description: "Conditions d’accès au compte client, aux entreprises, aux opérations et à la messagerie dans BS Client.",
     alternates: { canonical: "https://bomoi.cd/conditions-utilisation/bs-client/" },
+  };
+  if (route === "confidentialite/bomoi-tontine") return {
+    title: "Politique de confidentialité de Bomoi Tontine | Bomoi",
+    description: "Données des membres de Bomoi Tontine, cotisations, cagnottes, messagerie, notifications et demandes de suppression.",
+    alternates: { canonical: "https://bomoi.cd/confidentialite/bomoi-tontine/" },
   };
   if (route === "confidentialite/sigpec-mobile") return {
     title: "Politique de confidentialité de SIGPEC Mobile | Bomoi",

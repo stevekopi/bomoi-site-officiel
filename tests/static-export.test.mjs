@@ -143,6 +143,20 @@ test("Exchange POS terms explain change, offline duties and receipts with recipr
   assert.equal(unknown.status, 404);
 });
 
+test("Bomoi Tontine privacy policy is public and identifies the Android app", async () => {
+  const site = await launchSite();
+  const url = "https://bomoi.cd/confidentialite/bomoi-tontine/";
+  const response = await site.fetch(new Request(url));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const text of ["Politique de confidentialité de Bomoi Tontine", "cd.bomoi.tontine", "Cotisations et cagnottes",
+    "Conservation et consultation hors ligne", "Accès, rectification et suppression", "mailto:contact@bomoi.cd", `rel="canonical" href="${url}"`])
+    assert.ok(html.includes(text), text);
+  assert.doesNotMatch(html, /Document provisoire/);
+  const index = await site.fetch(new Request("https://bomoi.cd/confidentialite/"));
+  assert.ok((await index.text()).includes('href="/confidentialite/bomoi-tontine/"'));
+});
+
 test("SIGPEC Mobile privacy is public, complete and linked from the official site", async () => {
   const site = await launchSite();
   const response = await site.fetch(new Request("https://bomoi.cd/confidentialite/sigpec-mobile/"));
