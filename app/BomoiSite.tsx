@@ -148,7 +148,7 @@ function Footer() {
     <div><SiteLink className="brand" href="/"><AnimatedBrandLogo/><span>Bomoi</span></SiteLink><p>L’ERP moderne qui relie vos équipes, vos sites et vos opérations.</p><div className="footer-contact"><SiteLink href={contact.phoneHref}>{contact.phoneLabel}</SiteLink><SiteLink href={`mailto:${contact.email}`}>{contact.email}</SiteLink></div><SocialLinks/></div>
     <div><h4>Produits</h4><SiteLink href="/produits">Nos logiciels</SiteLink><SiteLink href="/modules">Modules</SiteLink><SiteLink href="/secteurs">Secteurs</SiteLink><SiteLink href="/avantages">Avantages</SiteLink><SiteLink href="/abonnements">Abonnements</SiteLink><SiteLink href="/demonstration">Démonstration</SiteLink></div>
     <div><h4>Ressources</h4><SiteLink href="/telechargements">Toutes les applications Android</SiteLink><SiteLink href="/telechargements/bomoi-exchange-pos">Bomoi Exchange POS</SiteLink><SiteLink href="/telechargements/bomoi-stock-client">Application BS Client</SiteLink><SiteLink href="/documentation/bomoi-stock-client">Guide de l’espace client</SiteLink><SiteLink href="/telechargements/bomoi-pos">Application Bomoi Stock POS</SiteLink><SiteLink href="/documentation">Documentation</SiteLink><SiteLink href="/documentation/bomoi-pos">Bomoi Stock POS</SiteLink><SiteLink href="/documentation/bomoi-erp">Bomoi - ERP</SiteLink><SiteLink href="/actualites">Actualités</SiteLink><SiteLink href="/notes-de-version">Notes de version</SiteLink><SiteLink href="/faq">Questions fréquentes</SiteLink></div>
-    <div><h4>Bomoi</h4><SiteLink href="/a-propos">À propos</SiteLink><SiteLink href="/partenaires">Partenaires</SiteLink><SiteLink href="/contact">Contact</SiteLink><SiteLink href="/confidentialite">Confidentialité</SiteLink><SiteLink href="/confidentialite/stock-pos">Confidentialité Stock POS</SiteLink><SiteLink href="/confidentialite/exchange-pos">Confidentialité Exchange POS</SiteLink><SiteLink href="/confidentialite/sigpec-mobile/">Confidentialité SIGPEC Mobile</SiteLink><SiteLink href="/conditions-utilisation/exchange-pos">Conditions Exchange POS</SiteLink><SiteLink href="/conditions-utilisation/stock-pos">Conditions Stock POS</SiteLink><SiteLink href="/commentaires/bs-client">Commentaires BS Client</SiteLink><SiteLink href="/suppression-compte/bs-client">Suppression du compte BS Client</SiteLink></div>
+    <div><h4>Bomoi</h4><SiteLink href="/a-propos">À propos</SiteLink><SiteLink href="/partenaires">Partenaires</SiteLink><SiteLink href="/contact">Contact</SiteLink><SiteLink href="/confidentialite">Confidentialité</SiteLink><SiteLink href="/confidentialite/stock-pos">Confidentialité Stock POS</SiteLink><SiteLink href="/confidentialite/exchange-pos">Confidentialité Exchange POS</SiteLink><SiteLink href="/confidentialite/sigpec-mobile/">Confidentialité SIGPEC Mobile</SiteLink><SiteLink href="/conditions-utilisation/bomoi-tontine/">Conditions Bomoi Tontine</SiteLink><SiteLink href="/conditions-utilisation/exchange-pos">Conditions Exchange POS</SiteLink><SiteLink href="/conditions-utilisation/stock-pos">Conditions Stock POS</SiteLink><SiteLink href="/commentaires/bs-client">Commentaires BS Client</SiteLink><SiteLink href="/suppression-compte/bs-client">Suppression du compte BS Client</SiteLink></div>
   </div><div className="footer-bottom"><span>© 2026 Bomoi. Tous droits réservés.</span><span>Conçu pour les entreprises qui avancent.</span>{buildInfo&&<span className="build-info" title={`${buildInfo.target} · Commit ${buildInfo.commit} · ${buildInfo.builtAt}`}>{buildInfo.version} du {deployedAt}</span>}</div></footer>;
 }
 
@@ -626,6 +626,42 @@ function ExchangePosTermsPage() {
 }
 
 
+function TontineTermsPage() {
+  return <main className="notranslate" lang="fr" translate="no">
+    <PageHero
+      eyebrow="BOMOI TONTINE · CONDITIONS D’UTILISATION"
+      title="Conditions d’utilisation de Bomoi Tontine."
+      intro="Ces conditions s’adressent aux membres qui utilisent l’application pour suivre leurs tontines et échanger avec leur organisation."
+    />
+    <section className="section legal" aria-label="Conditions d’utilisation de Bomoi Tontine">
+      <p><strong>Dernière mise à jour le 17 décembre 2026.</strong></p>
+      <p>Bomoi édite l’application mobile Bomoi Tontine, identifiée sur Android par <code>cd.bomoi.tontine</code>. En utilisant l’application, vous vous engagez à respecter ces conditions et les droits des autres membres.</p>
+
+      <h2>Votre compte et vos accès</h2>
+      <p>Utilisez votre propre compte Client. Votre organisation gère votre rattachement aux tontines et les informations auxquelles vous avez accès. Si vous participez auprès de plusieurs organisations, vérifiez celle que vous avez sélectionnée avant de consulter une opération ou d’envoyer un message.</p>
+      <p>Gardez vos identifiants et vos codes de vérification confidentiels. Verrouillez votre téléphone et déconnectez-vous avant de le céder. En cas de perte ou d’accès suspect, prévenez votre organisation et l’assistance Bomoi.</p>
+
+      <h2>Cotisations, frais et cagnottes</h2>
+      <p>Votre organisation définit les règles de participation, le calendrier des tours, les cotisations, les frais et les éventuelles pénalités. Consultez ces règles auprès du gestionnaire de la tontine. L’application présente les opérations enregistrées par l’organisation.</p>
+      <p>Un montant net estimé peut évoluer selon les retenues appliquées. Il ne confirme pas un versement. Pour vérifier une remise, consultez le tour concerné dans Mes cagnottes, la devise, le montant brut, les retenues et le net enregistré. Si vous constatez un écart avec la somme reçue, contactez votre gestionnaire avec la référence de l’opération.</p>
+
+      <h2>Consultation hors ligne et notifications</h2>
+      <p>Hors ligne, les montants correspondent à la dernière synchronisation. Reconnectez-vous et vérifiez la date de mise à jour avant de vous fier à un solde. Les notifications peuvent être retardées ou désactivées sur votre appareil. Consultez régulièrement vos échéances, même si vous ne recevez pas de rappel.</p>
+
+      <h2>Profil et messagerie</h2>
+      <p>Renseignez des coordonnées exactes et utilisez uniquement des photos et des contenus que vous êtes autorisé à partager. Vérifiez les destinataires de chaque message. Ne diffusez pas les données personnelles ou financières d’un autre membre sans autorisation.</p>
+      <p>N’utilisez pas le service pour usurper une identité, harceler un membre, solliciter un paiement frauduleux ou contourner les restrictions d’accès. Signalez les messages suspects à votre organisation.</p>
+
+      <h2>Vos données et la fermeture du compte</h2>
+      <p>La <SiteLink className="text-link" href="/confidentialite/bomoi-tontine/">politique de confidentialité de Bomoi Tontine</SiteLink> explique le traitement et la conservation de vos informations. Vous pouvez <SiteLink className="text-link" href="https://app.bomoi.cd/suppression-donnees/bomoi-tontine">demander la suppression de certaines données</SiteLink> en conservant votre compte.</p>
+      <p>Pour quitter une seule tontine, adressez-vous à son gestionnaire. La <SiteLink className="text-link" href="https://app.bomoi.cd/suppression-compte/bomoi-tontine">demande de suppression du compte Client commun</SiteLink> concerne toutes vos entreprises et les autres services liés à ce compte. Désinstaller l’application ne ferme pas votre compte.</p>
+
+      <h2>Mises à jour et contact</h2>
+      <p>Ces conditions peuvent évoluer avec le service. La date en tête de page indique la dernière mise à jour. Pour toute question technique ou relative à ces conditions, écrivez à <SiteLink className="text-link" href={`mailto:${contact.email}`}>{contact.email}</SiteLink> en précisant « Bomoi Tontine » et votre organisation.</p>
+    </section>
+  </main>;
+}
+
 function TontinePrivacyPage() {
   return <main className="notranslate" lang="fr" translate="no">
     <PageHero
@@ -662,6 +698,7 @@ function TontinePrivacyPage() {
 
       <h2>Accès, rectification et suppression</h2>
       <p>Pour consulter ou corriger une opération, adressez-vous à l’organisation qui gère votre tontine. Pour toute question sur vos données ou pour demander leur accès, leur rectification, leur suppression ou la fermeture de votre compte, contactez votre organisation ou écrivez à Bomoi à <SiteLink className="text-link" href={`mailto:${contact.email}?subject=Bomoi%20Tontine%20-%20Confidentialite`}>{contact.email}</SiteLink>.</p>
+      <p><SiteLink className="text-link" href="/conditions-utilisation/bomoi-tontine/">Conditions d’utilisation de Bomoi Tontine</SiteLink></p>
       <p>Précisez « Bomoi Tontine », le nom de votre organisation et l’objet de votre demande. Une vérification de votre identité peut être nécessaire. Ne communiquez jamais votre mot de passe ou un code de connexion par courriel.</p>
     </section>
   </main>;
@@ -886,7 +923,7 @@ function ClientPrivacyPage() {
   </main>;
 }
 
-function AppContent({route}:{route:string}) { const manual = resolveManualRoute(route); if(manual)return <PosManual product={manual.product} chapterId={manual.chapterId}/>; if(route==="/documentation/bomoi-school")return <SchoolDocumentation/>; const product=products.find(item=>route===`/produits/${item.slug}`); if(product)return <ProductDetailPage product={product}/>; switch(route){case"/telechargements":return <MobileDownloadsHub/>;case"/telechargements/bomoi-exchange-pos":return <MobileDownloadsPage application="bomoi-exchange-pos"/>;case"/telechargements/bomoi-stock-client":return <MobileDownloadsPage application="bomoi-stock-client"/>;case"/telechargements/bomoi-pos":return <MobileDownloadsPage application="bomoi-pos"/>;case"/":return <HomePage/>;case"/produits":return <ProductsPage/>;case"/a-propos":return <AboutPage/>;case"/modules":return <ModulesPage/>;case"/secteurs":return <SectorsPage/>;case"/avantages":return <AdvantagesPage/>;case"/abonnements":return <PricingPage/>;case"/actualites":return <NewsPage/>;case"/documentation/bomoi-pos":return <PosManual/>;case"/documentation":return <DocumentationPage/>;case"/notes-de-version":return <ReleasesPage/>;case"/partenaires":return <PartnersPage/>;case"/demonstration":return <FormPage type="demo"/>;case"/contact":return <FormPage type="contact"/>;case"/faq":return <FAQPage/>;case"/suppression-compte/bs-client":return <ClientAccountDeletionPage/>;case"/commentaires/bs-client":return <ClientFeedbackPage/>;case"/conditions-utilisation/bs-client":return <ClientTermsPage/>;case"/conditions-utilisation/exchange-pos":return <ExchangePosTermsPage/>;case"/conditions-utilisation/stock-pos":return <StockPosTermsPage/>;case"/confidentialite/bomoi-tontine":return <TontinePrivacyPage/>;case"/confidentialite/sigpec-mobile":return <SigpecPrivacyPage/>;case"/confidentialite/exchange-pos":return <ExchangePosPrivacyPage/>;case"/confidentialite/stock-pos":return <StockPosPrivacyPage/>;case"/confidentialite/bs-client":return <ClientPrivacyPage/>;case"/confidentialite":return <PrivacyPage/>;default:return <><PageHero eyebrow="404" title="Cette page reste à écrire." intro="Revenez à l’accueil ou consultez la documentation Bomoi."/><div className="center section"><SiteLink className="btn" href="/">Retour à l’accueil</SiteLink></div></>}}
+function AppContent({route}:{route:string}) { const manual = resolveManualRoute(route); if(manual)return <PosManual product={manual.product} chapterId={manual.chapterId}/>; if(route==="/documentation/bomoi-school")return <SchoolDocumentation/>; const product=products.find(item=>route===`/produits/${item.slug}`); if(product)return <ProductDetailPage product={product}/>; switch(route){case"/telechargements":return <MobileDownloadsHub/>;case"/telechargements/bomoi-exchange-pos":return <MobileDownloadsPage application="bomoi-exchange-pos"/>;case"/telechargements/bomoi-stock-client":return <MobileDownloadsPage application="bomoi-stock-client"/>;case"/telechargements/bomoi-pos":return <MobileDownloadsPage application="bomoi-pos"/>;case"/":return <HomePage/>;case"/produits":return <ProductsPage/>;case"/a-propos":return <AboutPage/>;case"/modules":return <ModulesPage/>;case"/secteurs":return <SectorsPage/>;case"/avantages":return <AdvantagesPage/>;case"/abonnements":return <PricingPage/>;case"/actualites":return <NewsPage/>;case"/documentation/bomoi-pos":return <PosManual/>;case"/documentation":return <DocumentationPage/>;case"/notes-de-version":return <ReleasesPage/>;case"/partenaires":return <PartnersPage/>;case"/demonstration":return <FormPage type="demo"/>;case"/contact":return <FormPage type="contact"/>;case"/faq":return <FAQPage/>;case"/suppression-compte/bs-client":return <ClientAccountDeletionPage/>;case"/commentaires/bs-client":return <ClientFeedbackPage/>;case"/conditions-utilisation/bs-client":return <ClientTermsPage/>;case"/conditions-utilisation/bomoi-tontine":return <TontineTermsPage/>;case"/conditions-utilisation/exchange-pos":return <ExchangePosTermsPage/>;case"/conditions-utilisation/stock-pos":return <StockPosTermsPage/>;case"/confidentialite/bomoi-tontine":return <TontinePrivacyPage/>;case"/confidentialite/sigpec-mobile":return <SigpecPrivacyPage/>;case"/confidentialite/exchange-pos":return <ExchangePosPrivacyPage/>;case"/confidentialite/stock-pos":return <StockPosPrivacyPage/>;case"/confidentialite/bs-client":return <ClientPrivacyPage/>;case"/confidentialite":return <PrivacyPage/>;default:return <><PageHero eyebrow="404" title="Cette page reste à écrire." intro="Revenez à l’accueil ou consultez la documentation Bomoi."/><div className="center section"><SiteLink className="btn" href="/">Retour à l’accueil</SiteLink></div></>}}
 
 export default function BomoiSite({route}:{route:string}) {
   const [theme,setThemeState]=useState("dark");

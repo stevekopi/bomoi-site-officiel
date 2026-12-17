@@ -16,6 +16,7 @@ test("static export includes legal pages, assets and IIS configuration without s
     ["/confidentialite/sigpec-mobile/", "Politique de confidentialité de SIGPEC Mobile"],
     ["/confidentialite/stock-pos/", "Politique de confidentialité de Bomoi Stock POS"],
     ["/confidentialite/bs-client/", "Politique de confidentialité de BS Client"],
+    ["/conditions-utilisation/bomoi-tontine/", "Conditions d’utilisation de Bomoi Tontine"],
     ["/conditions-utilisation/exchange-pos/", "Conditions d’utilisation de Bomoi Exchange POS"],
     ["/conditions-utilisation/stock-pos/", "Conditions d’utilisation de Bomoi Stock POS"],
     ["/conditions-utilisation/bs-client/", "Conditions d’utilisation de BS Client"],
@@ -141,6 +142,24 @@ test("Exchange POS terms explain change, offline duties and receipts with recipr
   }
   const unknown = await site.fetch(new Request("https://bomoi.cd/conditions-utilisation/exchange-pos/inconnue/"));
   assert.equal(unknown.status, 404);
+});
+
+test("Bomoi Tontine terms identify the app and link to both deletion options", async () => {
+  const site = await launchSite();
+  const path = "/conditions-utilisation/bomoi-tontine/";
+  const url = "https://bomoi.cd" + path;
+  const response = await site.fetch(new Request(url));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const text of ["Conditions d’utilisation de Bomoi Tontine", "cd.bomoi.tontine", "mailto:contact@bomoi.cd",
+    'href="/confidentialite/bomoi-tontine/"', 'href="https://app.bomoi.cd/suppression-donnees/bomoi-tontine"',
+    'href="https://app.bomoi.cd/suppression-compte/bomoi-tontine"', `rel="canonical" href="${url}"`])
+    assert.ok(html.includes(text), text);
+  for (const route of ["/", "/confidentialite/bomoi-tontine/"]) {
+    const page = await site.fetch(new Request("https://bomoi.cd" + route));
+    assert.ok((await page.text()).includes(`href="${path}"`));
+  }
+  assert.equal((await site.fetch(new Request(url + "inconnue/"))).status, 404);
 });
 
 test("Bomoi Tontine privacy policy is public and identifies the Android app", async () => {

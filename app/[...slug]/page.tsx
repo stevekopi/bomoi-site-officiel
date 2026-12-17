@@ -35,6 +35,7 @@ const staticRoutes = [
   "confidentialite/sigpec-mobile",
   "conditions-utilisation/bs-client",
   "conditions-utilisation/stock-pos",
+  "conditions-utilisation/bomoi-tontine",
   "conditions-utilisation/exchange-pos",
   "commentaires/bs-client",
   "suppression-compte/bs-client",
@@ -76,6 +77,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: "Commentaires et assistance BS Client | Bomoi",
     description: "Signalez un problème ou proposez une amélioration de BS Client à l’équipe Bomoi.",
     alternates: { canonical: "https://bomoi.cd/commentaires/bs-client/" },
+  };
+  if (route === "conditions-utilisation/bomoi-tontine") return {
+    title: "Conditions d’utilisation de Bomoi Tontine | Bomoi",
+    description: "Accès au compte membre, suivi des cotisations et des cagnottes, utilisation hors ligne, messagerie et gestion des données dans Bomoi Tontine.",
+    alternates: { canonical: "https://bomoi.cd/conditions-utilisation/bomoi-tontine/" },
   };
   if (route === "conditions-utilisation/exchange-pos") return {
     title: "Conditions d’utilisation de Bomoi Exchange POS | Bomoi",
